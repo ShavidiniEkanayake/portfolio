@@ -1,9 +1,13 @@
 @font-face {
   font-family: 'Satoshi';
-  src: url('../public/fonts/satoshi.ttf');
+  src: url('/fonts/satoshi.ttf');
+  font-weight: 300 900;
+  font-display: swap;
 }
 
 @font-face {
   font-family: 'SatoshiItalic';
-  src: url('../public/fonts/satoshi-variableItalic.ttf');
+  src: url('/fonts/Satoshi-VariableItalic.ttf');
+  font-weight: 300 900;
+  font-display: swap;
 }
