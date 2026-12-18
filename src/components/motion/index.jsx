@@ -114,7 +114,7 @@ export const Coverflow = ({ items, interval = 3200 }) => {
 
   return (
     <div
-      className="relative h-[20rem] md:h-[26rem] [perspective:1400px] select-none"
+      className="relative h-[20rem] md:h-[26rem] [perspective:1400px] select-none overflow-x-clip"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
@@ -213,10 +213,10 @@ export const SpreadTitle = ({ words }) => {
   const opacity = useTransform(p, [0, 0.4], [0.15, 1]);
 
   return (
-    <div ref={ref} className="overflow-hidden py-10">
+    <div ref={ref} className="overflow-x-clip py-10">
       <motion.h2
         style={{ opacity }}
-        className="flex justify-between px-6 text-[13vw] md:text-[10.5vw] leading-[0.9] tracking-[-0.04em] font-medium uppercase whitespace-nowrap"
+        className="flex justify-between px-6 text-[7.6vw] leading-[0.9] tracking-[-0.04em] font-medium uppercase whitespace-nowrap"
       >
         {words.map((w, i) => (
           <motion.span

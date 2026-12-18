@@ -21,6 +21,12 @@
   fill: cyan;
 }
 
+html,
+body {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
 html {
   scroll-behavior: smooth;
 }
