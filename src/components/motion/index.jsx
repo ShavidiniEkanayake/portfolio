@@ -263,34 +263,4 @@ export const TiltCard = ({ image, alt, className }) => {
   );
 };
 
-/* ---------- Full-screen image that shrinks into its slot on load ---------- */
-
-export const useIntro = (ms = 900) => {
-  const reduce = useReducedMotion();
-  const [intro, setIntro] = useState(!reduce);
-  useEffect(() => {
-    if (!intro) return;
-    getLenis()?.stop();
-    const t = setTimeout(() => {
-      setIntro(false);
-      getLenis()?.start();
-    }, ms);
-    return () => clearTimeout(t);
-  }, [intro, ms]);
-  return intro;
-};
-
-export const IntroOverlay = ({ show, layoutId, children }) =>
-  show ? (
-    <motion.div
-      layoutId={layoutId}
-      className="fixed inset-0 z-[80] overflow-hidden"
-      initial={{ clipPath: 'inset(100% 0% 0% 0%)' }}
-      animate={{ clipPath: 'inset(0% 0% 0% 0%)' }}
-      transition={{ duration: 0.8, ease }}
-    >
-      {children}
-    </motion.div>
-  ) : null;
-
 export { easeOut };

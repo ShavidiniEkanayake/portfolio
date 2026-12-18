@@ -1,15 +1,10 @@
 import { useEffect } from 'react';
 
-import { motion } from 'framer-motion';
-
 import {
   Coverflow,
-  IntroOverlay,
   MaskText,
   SpreadTitle,
   TiltCard,
-  ease,
-  useIntro,
 } from '@/components/motion';
 import { Link } from 'react-router-dom';
 
@@ -39,8 +34,7 @@ export const SidePage = ({ side }) => {
   const other = side === 'dev' ? sides.creator : sides.dev;
   const isDark = data.theme === 'dark';
 
-  const intro = useIntro(900);
-  const heroDelay = 1.15; // text waits for the photo to settle
+  const heroDelay = 0.2;
 
   const overview = side === 'dev'
     ? data.projects.filter(p => p.image)
@@ -51,8 +45,7 @@ export const SidePage = ({ side }) => {
       ];
 
   const Photo = (
-    <motion.img
-      layout
+    <img
       src={profile.photo}
       alt={profile.name}
       className="absolute inset-0 w-full h-full object-cover object-top grayscale transition-[filter,transform] duration-700 ease-out group-hover:grayscale-0 group-hover:scale-[1.03]"
@@ -83,7 +76,7 @@ export const SidePage = ({ side }) => {
             <MaskText
               as="h1"
               text={data.title.toUpperCase()}
-              delay={intro ? heroDelay : 0.2}
+              delay={heroDelay}
               className="text-[3.6rem] sm:text-[5rem] md:text-[6.4rem] leading-none tracking-[-0.02em] font-medium"
             />
             <Reveal delay={heroDelay + 0.2} as="p" className="mt-10 text-lg leading-[1.55] max-w-[30rem]">
@@ -107,15 +100,7 @@ export const SidePage = ({ side }) => {
               isDark ? 'bg-neutral-900' : 'bg-neutral-100',
             )}
           >
-            {!intro && (
-              <motion.div
-                layoutId={`hero-photo-${side}`}
-                transition={{ layout: { duration: 1.1, ease } }}
-                className="group absolute inset-0 overflow-hidden"
-              >
-                {Photo}
-              </motion.div>
-            )}
+            <div className="group absolute inset-0 overflow-hidden">{Photo}</div>
           </div>
         </section>
 
@@ -244,10 +229,6 @@ export const SidePage = ({ side }) => {
 
         <PillNav />
       </main>
-
-      <IntroOverlay show={intro} layoutId={`hero-photo-${side}`}>
-        <div className="group absolute inset-0">{Photo}</div>
-      </IntroOverlay>
     </div>
   );
 };
