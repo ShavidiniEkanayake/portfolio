@@ -4,7 +4,6 @@
 export const profile = {
   name: 'Shavidini Ekanayake',
   shortName: 'Shavi',
-  location: 'Based in Sri Lanka',
   email: 'shavidilunika10s@gmail.com',
   phone: '+94703009912',
   photo: './images/profile.png',
@@ -47,7 +46,7 @@ export const sides = {
     theme: 'light',
     tagline: 'Building products from the interface to the code that powers them.',
     intro:
-      "I'm a creative software developer from Sri Lanka with a strong focus on design. I work across the full stack — crafting responsive, animated interfaces in React and Next.js and building the Node and database layers behind them — and I care about every detail of the software lifecycle, from concept to production.",
+      "I'm a creative software developer with a strong focus on design. I work across the full stack — crafting responsive, animated interfaces in React and Next.js and building the Node and database layers behind them — and I care about every detail of the software lifecycle, from concept to production.",
     whatIDo:
       'I build web applications end to end. On the front end I work with React, Next.js and Tailwind, pushing CSS and motion to make interfaces feel alive. On the back end I build with Node, Express, MongoDB and MySQL, design REST APIs and microservices, and test everything with Postman.',
     projects: [
@@ -98,13 +97,47 @@ export const sides = {
     index: '02',
     label: 'Design',
     title: 'Designer',
-    role: 'UI / UX & Visual Designer',
+    role: 'Design · Drone · Content',
     theme: 'dark',
-    tagline: 'Designing clear, considered interfaces — pixel by pixel.',
+    tagline: 'Flyers, drone films and travel stories — design beyond the screen.',
     intro:
-      "On the design side I shape how products look, feel and flow. I design user interfaces and prototypes in Figma, explore visual ideas in Illustrator and Photoshop, and because I also write the code, my designs are made to be built — not just admired.",
+      "This is my creative side. I design flyers and social media visuals, fly a drone to capture aerial footage of the places I travel, and edit it into short films I share online. From a poster to a travel reel to an app screen, I love turning an idea into something people stop and look at.",
     whatIDo:
-      'UI design, interactive prototypes, design systems and visual design. I start from the user flow, move into wireframes, and finish with polished, developer-ready screens and prototypes that hand off cleanly to engineering.',
+      'Flyer and poster design, social media content, drone cinematography and travel video editing — plus UI design and prototyping in Figma. Everything I make starts with a story and ends with a frame worth sharing.',
+
+    // ── Drone & travel films ─────────────────────────────────────────────
+    // For each film, fill ONE of:
+    //   youtubeId: the id from a YouTube link (youtube.com/watch?v=THIS_PART) → plays in a popup
+    //   video:     a file you put in public/videos/, e.g. './videos/ella.mp4' → previews on hover
+    //   href:      any link (Instagram reel, TikTok…) → opens in a new tab
+    // poster: optional cover image, e.g. './images/films/ella.jpg'
+    films: [
+      { title: 'Drone film 01', meta: 'Location · Year', duration: '', youtubeId: '', video: '', href: '', poster: '' },
+      { title: 'Drone film 02', meta: 'Location · Year', duration: '', youtubeId: '', video: '', href: '', poster: '' },
+      { title: 'Drone film 03', meta: 'Location · Year', duration: '', youtubeId: '', video: '', href: '', poster: '' },
+    ],
+
+    // ── Flyer designs ────────────────────────────────────────────────────
+    // Put images in public/flyers/ and set image: './flyers/your-file.jpg'
+    flyers: [
+      { title: 'Flyer 01', meta: 'Event · Client', image: '' },
+      { title: 'Flyer 02', meta: 'Event · Client', image: '' },
+      { title: 'Flyer 03', meta: 'Event · Client', image: '' },
+      { title: 'Flyer 04', meta: 'Event · Client', image: '' },
+    ],
+
+    // ── Social profiles ──────────────────────────────────────────────────
+    // Fill handle + href; delete any you don't use.
+    socials: [
+      { label: 'Instagram', meta: 'Travel & drone reels', handle: '@your.handle', href: '' },
+      { label: 'YouTube', meta: 'Drone films', handle: '@your.channel', href: '' },
+      { label: 'TikTok', meta: 'Short travel clips', handle: '@your.handle', href: '' },
+      { label: 'Facebook', meta: 'Page', handle: 'Your page', href: '' },
+      { label: 'Behance', meta: 'Flyer & design work', handle: 'your-profile', href: '' },
+      { label: 'Dribbble', meta: 'UI shots', handle: 'your-profile', href: '' },
+    ],
+
+    // UI / visual design work (shown as "UI design")
     projects: [
       {
         title: 'Loan Application',
@@ -126,10 +159,10 @@ export const sides = {
       },
     ],
     stack: [
-      { title: 'Interface', meta: 'Figma, Adobe XD' },
-      { title: 'Visual', meta: 'Illustrator, Photoshop, Canva' },
-      { title: 'No-code', meta: 'Webflow' },
-      { title: 'Process', meta: 'User flows, Wireframes, Prototyping, Design systems' },
+      { title: 'Graphic design', meta: 'Illustrator, Photoshop, Canva' },
+      { title: 'Drone & video', meta: 'Aerial footage, Travel films, Editing, Colour grading' },
+      { title: 'Social media', meta: 'Reels, Posts, Stories, Content planning' },
+      { title: 'UI design', meta: 'Figma, Adobe XD, Webflow' },
     ],
     experience: [
       {
@@ -138,7 +171,7 @@ export const sides = {
         date: 'Aug 2023 — Feb 2024',
       },
     ],
-    education,
+    education: [],
     certifications: [],
   },
 };

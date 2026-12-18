@@ -13,6 +13,7 @@ import {
   RowList,
   SectionTitle,
 } from '@/components/editorial';
+import { FilmGrid, FlyerGallery, SocialGrid } from '@/components/editorial/media';
 import { profile, sides } from '@/data/content';
 import { cn } from '@/utils/cn';
 
@@ -84,9 +85,6 @@ export const SidePage = ({ side }) => {
               alt={profile.name}
               className="absolute inset-0 w-full h-full object-cover object-top grayscale"
             />
-            <span className="absolute bottom-4 left-4 text-sm text-white mix-blend-difference">
-              {profile.location}
-            </span>
           </motion.div>
         </section>
 
@@ -96,7 +94,25 @@ export const SidePage = ({ side }) => {
           </Reveal>
         </Section>
 
-        <Section id="work" title="Selected work">
+        {data.films?.length > 0 && (
+          <Section id="films" title="Drone & travel films">
+            <FilmGrid items={data.films} />
+          </Section>
+        )}
+
+        {data.flyers?.length > 0 && (
+          <Section id="flyers" title="Flyer designs">
+            <FlyerGallery items={data.flyers} />
+          </Section>
+        )}
+
+        {data.socials?.length > 0 && (
+          <Section id="follow" title="Follow along">
+            <SocialGrid items={data.socials} />
+          </Section>
+        )}
+
+        <Section id="work" title={isDark ? 'UI design' : 'Selected work'}>
           <ProjectList items={data.projects} />
         </Section>
 
@@ -108,9 +124,11 @@ export const SidePage = ({ side }) => {
           <RowList items={data.experience} />
         </Section>
 
-        <Section id="education" title="Education">
-          <RowList items={data.education} />
-        </Section>
+        {data.education.length > 0 && (
+          <Section id="education" title="Education">
+            <RowList items={data.education} />
+          </Section>
+        )}
 
         {data.certifications.length > 0 && (
           <Section id="certifications" title="Certifications">

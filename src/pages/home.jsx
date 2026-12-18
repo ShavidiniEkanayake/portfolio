@@ -64,7 +64,7 @@ function Home() {
       {/* Name across the top, blending over both halves */}
       <header className="pointer-events-none absolute top-0 inset-x-0 z-20 flex justify-between px-6 pt-6 text-sm md:text-base text-white mix-blend-difference">
         <span className="font-medium">{profile.name}</span>
-        <span>{profile.location}</span>
+        <span>Developer &amp; Creator</span>
       </header>
 
       <div className="flex flex-col md:flex-row min-h-screen">
