@@ -8,6 +8,7 @@ export const profile = {
   phone: '+94703009912',
   photo: './images/profile.png',
   socials: [
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/shavidini-ekanayake/' },
     { label: 'GitHub', href: 'https://github.com/ShavidiniEkanayake' },
     { label: 'Email', href: 'mailto:shavidilunika10s@gmail.com' },
   ],
@@ -27,12 +28,13 @@ const education = [
 ];
 
 const certifications = [
-  { title: 'Microsoft Certified: Azure Fundamentals (AZ-900)', date: 'Jul 2022' },
-  { title: 'Postman API Fundamentals Student Expert', date: 'Dec 2022' },
-  { title: 'Oracle Cloud Data Management Foundations Associate', date: 'Dec 2022' },
-  { title: 'Remote Work & Virtual Collaboration Professional', date: 'Dec 2021' },
-  { title: 'Oracle Foundations Associate', date: 'Nov 2021' },
-  { title: 'Scrum Foundation Professional (SFPC)', date: 'Jul 2021' },
+  { title: 'Oracle Cloud Data Management 2022 Foundations Associate', meta: 'Oracle', date: 'Dec 2022' },
+  { title: 'Postman API Fundamentals Student Expert', meta: 'Postman', date: 'Dec 2022' },
+  { title: 'Research Paper Publication', meta: 'Intl. Research Journal of Engineering & Management (IRJEM)', date: 'Nov 2022' },
+  { title: 'Microsoft Certified: Azure Fundamentals', meta: 'Microsoft', date: 'Jul 2022' },
+  { title: 'Remote Work and Virtual Collaboration', meta: 'CertiProf', date: 'Dec 2021' },
+  { title: 'Oracle Cloud Foundations Associate', meta: 'Oracle', date: 'Nov 2021' },
+  { title: 'Scrum Foundation Professional Certificate', meta: 'CertiProf', date: 'Jul 2021' },
 ];
 
 export const sides = {
@@ -42,19 +44,31 @@ export const sides = {
     index: '01',
     label: 'Code',
     title: 'Developer',
-    role: 'Creative Software Developer',
+    role: 'Software Engineer at qlub',
     theme: 'light',
     tagline: 'Building products from the interface to the code that powers them.',
     intro:
-      "I'm a creative software developer with a strong focus on design. I work across the full stack — crafting responsive, animated interfaces in React and Next.js and building the Node and database layers behind them — and I care about every detail of the software lifecycle, from concept to production.",
+      "I'm a creative software engineer at qlub with a BSc in IT (Software Engineering) from SLIIT. I lead the architecture of our Loyalty module in React and Next.js, build the company websites, and work on the Go backend behind them — taking products all the way from concept to deployment.",
     whatIDo:
-      'I build web applications end to end. On the front end I work with React, Next.js and Tailwind, pushing CSS and motion to make interfaces feel alive. On the back end I build with Node, Express, MongoDB and MySQL, design REST APIs and microservices, and test everything with Postman.',
+      'I build web products end to end. On the front end I architect React and Next.js apps with a focus on performance, responsiveness and delightful UX. On the back end I implement APIs and business logic in Go and Node.js, integrate systems, and work with MongoDB and MySQL. I use AI tools like Claude, Cursor and GitHub Copilot to ship faster and cleaner.',
     projects: [
       {
-        title: 'Todo List Manager',
-        meta: 'Next.js · Frontend',
-        href: 'https://github.com/ShavidiniEkanayake/todo-list-manager',
-        image: './images/todo-list.png',
+        title: 'Loyalty Module — qlub',
+        meta: 'React · Next.js · Go — led architecture & build',
+      },
+      {
+        title: 'Ceylon Experience',
+        meta: 'MERN · Redux — admin portal for tourism agents',
+      },
+      {
+        title: 'Event Planning Platform',
+        meta: 'MERN — plan, organise & manage events',
+      },
+      {
+        title: 'Collaborative Shopping Platform',
+        meta: 'MERN · Microservices · Azure Kubernetes',
+        href: 'https://gitlab.com/sliit-ds-project-y03s02',
+        image: './images/herbland.png',
       },
       {
         title: 'FoodLabs Delivery',
@@ -63,28 +77,43 @@ export const sides = {
         image: './images/food-delivery.png',
       },
       {
-        title: 'Collaborative Shopping Platform',
-        meta: 'REST · Microservices',
-        href: 'https://gitlab.com/sliit-ds-project-y03s02',
-        image: './images/herbland.png',
+        title: 'Todo List Manager',
+        meta: 'Next.js · Frontend',
+        href: 'https://github.com/ShavidiniEkanayake/todo-list-manager',
+        image: './images/todo-list.png',
       },
     ],
     stack: [
-      { title: 'Frontend', meta: 'React, Next.js, JavaScript, HTML, CSS, Sass, Tailwind, Bootstrap' },
-      { title: 'Backend', meta: 'Node.js, Express, REST APIs, Microservices' },
-      { title: 'Data', meta: 'MongoDB, MySQL' },
-      { title: 'Tooling', meta: 'Git, Postman, Azure, Oracle Cloud' },
+      { title: 'Frontend', meta: 'React, Next.js, Redux, JavaScript, Tailwind, Sass, HTML, CSS' },
+      { title: 'Backend', meta: 'Go, Node.js, Express, REST APIs, Microservices' },
+      { title: 'Data & Cloud', meta: 'MongoDB, MySQL, Azure, Kubernetes, Oracle Cloud' },
+      { title: 'AI & Tooling', meta: 'Claude, Cursor, GitHub Copilot, ChatGPT, Git, Postman' },
     ],
     experience: [
       {
-        title: 'iTelasoft (Pvt) Ltd',
-        meta: 'Intern UI/UX Engineer',
-        date: 'Aug 2023 — Feb 2024',
+        title: 'qlub',
+        meta: 'Software Engineer',
+        date: 'Nov 2024 — Present',
       },
       {
-        title: 'Stephen Innovations (Pvt) Ltd',
-        meta: 'Intern Full Stack Developer (MERN)',
-        date: 'Jan 2023 — Aug 2023',
+        title: 'Kayble Zone (Pvt) Ltd',
+        meta: 'Associate Software Engineer',
+        date: 'Aug 2024 — Nov 2024',
+      },
+      {
+        title: 'Kayble Zone (Pvt) Ltd',
+        meta: 'Associate Software Developer',
+        date: 'Mar 2024 — Aug 2024',
+      },
+      {
+        title: 'iTelaSoft',
+        meta: 'Intern UI/UX Engineer',
+        date: 'Aug 2023 — Apr 2024',
+      },
+      {
+        title: 'Stephen Innovations',
+        meta: 'Full Stack Developer — Intern',
+        date: 'Feb 2023 — Aug 2023',
       },
     ],
     education,
@@ -140,6 +169,10 @@ export const sides = {
     // UI / visual design work (shown as "UI design")
     projects: [
       {
+        title: 'Path Migration App',
+        meta: 'iTelaSoft · Web & mobile UI/UX',
+      },
+      {
         title: 'Loan Application',
         meta: 'UI Design · Prototype',
         href: 'https://www.figma.com/file/6bHiZtNd7J886HEKj33E88/Loan-Application?type=design&node-id=0%3A1&mode=design&t=c6oCN8KKaI6YiCSA-1',
@@ -152,10 +185,17 @@ export const sides = {
         image: './images/food-delivery.png',
       },
       {
+        title: 'Consultant Management System',
+        meta: 'Full UI/UX & admin module',
+      },
+      {
+        title: 'Invention Publication App',
+        meta: 'Mobile UI · Figma',
+      },
+      {
         title: 'Postman Designs',
         meta: 'Visual Design · Figma',
         href: 'https://www.figma.com/file/zpALCbsp5Vvl3FsxH82jDJ/Postman?type=design&node-id=0%3A1&mode=design&t=7p7eeUxC65ZmWKHf-1',
-        image: './images/postman-student-expert.png',
       },
     ],
     stack: [
@@ -166,10 +206,17 @@ export const sides = {
     ],
     experience: [
       {
-        title: 'iTelasoft (Pvt) Ltd',
+        title: 'iTelaSoft',
         meta: 'Intern UI/UX Engineer',
-        date: 'Aug 2023 — Feb 2024',
+        date: 'Aug 2023 — Apr 2024',
       },
+    ],
+    // Design & community roles (LinkedIn → Volunteering)
+    community: [
+      { title: 'SLIIT Women in FOSS Community', meta: 'Design Lead', date: 'Feb 2023 — Present' },
+      { title: 'SLIIT FOSS Community', meta: 'Design Lead', date: 'Feb 2023 — Feb 2024' },
+      { title: 'IEEE WIE Student Branch Affinity Group, SLIIT', meta: 'Webmaster', date: 'Aug 2022 — Jan 2024' },
+      { title: 'SLIIT FOSS Community', meta: 'Editor', date: 'Jan 2021 — Dec 2022' },
     ],
     education: [],
     certifications: [],

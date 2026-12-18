@@ -124,6 +124,12 @@ export const SidePage = ({ side }) => {
           <RowList items={data.experience} />
         </Section>
 
+        {data.community?.length > 0 && (
+          <Section id="community" title="Community">
+            <RowList items={data.community} />
+          </Section>
+        )}
+
         {data.education.length > 0 && (
           <Section id="education" title="Education">
             <RowList items={data.education} />

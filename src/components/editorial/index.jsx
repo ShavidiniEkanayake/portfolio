@@ -152,8 +152,8 @@ export const Row = ({ title, meta, date, href, onEnter, onLeave }) => {
 
 export const RowList = ({ items }) => (
   <Reveal>
-    {items.map(item => (
-      <Row key={item.title} {...item} />
+    {items.map((item, i) => (
+      <Row key={`${item.title}-${i}`} {...item} />
     ))}
   </Reveal>
 );
