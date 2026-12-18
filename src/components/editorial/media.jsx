@@ -15,9 +15,11 @@ const Lightbox = ({ item, onClose, children }) => {
     const onKey = e => e.key === 'Escape' && onClose();
     window.addEventListener('keydown', onKey);
     document.body.style.overflow = 'hidden';
+    window.__lenis?.stop();
     return () => {
       window.removeEventListener('keydown', onKey);
       document.body.style.overflow = '';
+      window.__lenis?.start();
     };
   }, [item, onClose]);
 

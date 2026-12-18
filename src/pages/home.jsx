@@ -14,8 +14,12 @@ const Half = ({ side, hovered, setHovered }) => {
   return (
     <motion.div
       className={cn(isDark && 'dark', 'relative flex min-w-0')}
-      animate={{ flexGrow: grow }}
-      transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+      initial={{ clipPath: isDark ? 'inset(100% 0% 0% 0%)' : 'inset(0% 0% 100% 0%)' }}
+      animate={{ flexGrow: grow, clipPath: 'inset(0% 0% 0% 0%)' }}
+      transition={{
+        flexGrow: { duration: 0.8, ease: [0.22, 1, 0.36, 1] },
+        clipPath: { duration: 1.1, ease: [0.76, 0, 0.24, 1], delay: isDark ? 0.12 : 0 },
+      }}
       style={{ flexBasis: 0 }}
       onMouseEnter={() => setHovered(side.key)}
       onMouseLeave={() => setHovered(null)}
@@ -35,7 +39,7 @@ const Half = ({ side, hovered, setHovered }) => {
           <BlurText
             as="h2"
             text={side.title.toUpperCase()}
-            delay={isDark ? 0.25 : 0}
+            delay={isDark ? 0.9 : 0.8}
             className="text-[clamp(2.6rem,12vw,4.5rem)] md:text-[clamp(2.4rem,6vw,6.4rem)] leading-none whitespace-nowrap tracking-[-0.02em] font-medium"
           />
           <p className="mt-6 text-lg leading-[1.5] max-w-[24rem]">

@@ -45,6 +45,8 @@ export const sides = {
     label: 'Code',
     title: 'Developer',
     role: 'Software Engineer at qlub',
+    since: ['Coding', 'since', '2020'],
+    overviewText: 'Short on time? Swipe through a few highlights — drag, click or just watch.',
     theme: 'light',
     tagline: 'Building products from the interface to the code that powers them.',
     intro:
@@ -137,6 +139,8 @@ export const sides = {
     label: 'Creative',
     title: 'Creator',
     role: 'Design · Drone · Content',
+    since: ['Creating', 'since', '2021'],
+    overviewText: 'A quick look at my films, flyers and designs — drag, click or just watch.',
     theme: 'dark',
     tagline: 'Flyers, drone films and travel stories — design beyond the screen.',
     intro:

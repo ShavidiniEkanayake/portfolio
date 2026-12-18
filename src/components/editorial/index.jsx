@@ -1,11 +1,6 @@
 import { useState } from 'react';
 
-import {
-  AnimatePresence,
-  motion,
-  useMotionValue,
-  useSpring,
-} from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import { NavLink, useLocation } from 'react-router-dom';
 
 import { cn } from '@/utils/cn';
@@ -107,9 +102,20 @@ export const PillButton = ({ href, children, variant = 'outline', ...rest }) => 
   </a>
 );
 
-/* A bordered row: title | meta | date/arrow — the backbone of the layout. */
-export const Row = ({ title, meta, date, description, href, onEnter, onLeave }) => {
+/* A bordered row: title | meta | date/arrow — the backbone of the layout.
+   With `fill`, the row floods black (white on dark pages) on hover. */
+export const Row = ({
+  title,
+  meta,
+  date,
+  description,
+  href,
+  fill = false,
+  onEnter,
+  onLeave,
+}) => {
   const Comp = href ? 'a' : 'div';
+  const muted = 'opacity-55';
   return (
     <Comp
       href={href}
@@ -118,22 +124,30 @@ export const Row = ({ title, meta, date, description, href, onEnter, onLeave }) 
       onMouseEnter={onEnter}
       onMouseLeave={onLeave}
       className={cn(
-        'group grid grid-cols-12 items-center gap-x-4 gap-y-1 py-6 md:py-7 border-t border-black/10 dark:border-white/15 last:border-b font-Satoshi',
+        'group relative isolate grid grid-cols-12 items-center gap-x-4 gap-y-1 py-6 md:py-7 border-t border-black/10 dark:border-white/15 last:border-b font-Satoshi',
         href && 'cursor-pointer',
+        fill &&
+          'transition-[padding,color] duration-500 ease-out md:hover:px-5 hover:text-white dark:hover:text-black',
       )}
     >
+      {fill && (
+        <span
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 bg-black dark:bg-white [clip-path:inset(100%_0_0_0)] transition-[clip-path] duration-500 ease-out group-hover:[clip-path:inset(0_0_0_0)]"
+        />
+      )}
       <span
         className={cn(
           'col-span-11 md:col-span-4 text-base md:text-lg font-medium transition-transform duration-500',
-          href && 'group-hover:translate-x-2',
+          href && !fill && 'group-hover:translate-x-2',
         )}
       >
         {title}
       </span>
-      <span className="col-span-12 md:col-span-5 order-3 md:order-none text-sm md:text-base text-black/55 dark:text-white/55">
+      <span className={cn('col-span-12 md:col-span-5 order-3 md:order-none text-sm md:text-base', muted)}>
         {meta}
       </span>
-      <span className="hidden md:block md:col-span-2 text-sm md:text-base text-black/55 dark:text-white/55">
+      <span className={cn('hidden md:block md:col-span-2 text-sm md:text-base', muted)}>
         {date}
       </span>
       <span className="col-span-1 flex justify-end">
@@ -142,12 +156,12 @@ export const Row = ({ title, meta, date, description, href, onEnter, onLeave }) 
         )}
       </span>
       {date && (
-        <span className="md:hidden col-span-12 order-4 text-sm text-black/40 dark:text-white/40">
+        <span className="md:hidden col-span-12 order-4 text-sm opacity-40">
           {date}
         </span>
       )}
       {description && (
-        <p className="col-span-12 md:col-start-5 md:col-span-7 order-5 md:order-none mt-3 text-sm md:text-base leading-[1.6] text-black/70 dark:text-white/70 max-w-[42rem]">
+        <p className="col-span-12 md:col-start-5 md:col-span-7 order-5 md:order-none mt-3 text-sm md:text-base leading-[1.6] opacity-70 max-w-[42rem]">
           {description}
         </p>
       )}
@@ -163,30 +177,21 @@ export const RowList = ({ items }) => (
   </Reveal>
 );
 
-/* Project rows with an image preview that follows the cursor. */
+/* Project rows that flood on hover, with a preview popping up mid-screen. */
 export const ProjectList = ({ items }) => {
   const [active, setActive] = useState(null);
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-  const sx = useSpring(x, { stiffness: 250, damping: 30 });
-  const sy = useSpring(y, { stiffness: 250, damping: 30 });
 
   return (
-    <div
-      className="relative"
-      onMouseMove={e => {
-        x.set(e.clientX);
-        y.set(e.clientY);
-      }}
-    >
+    <div className="relative">
       <Reveal>
         {items.map((item, i) => (
           <Row
-            key={item.title}
+            key={`${item.title}-${i}`}
             title={item.title}
             meta={item.meta}
             date={String(i + 1).padStart(2, '0')}
             href={item.href}
+            fill
             onEnter={() => setActive(item)}
             onLeave={() => setActive(null)}
           />
@@ -194,17 +199,16 @@ export const ProjectList = ({ items }) => {
       </Reveal>
       <AnimatePresence>
         {active?.image && (
-          <motion.img
+          <motion.div
             key={active.image}
-            src={active.image}
-            alt=""
-            style={{ left: sx, top: sy }}
-            initial={{ opacity: 0, scale: 0.85 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.85 }}
-            transition={{ duration: 0.3, ease }}
-            className="pointer-events-none fixed z-40 hidden md:block w-72 aspect-[4/3] object-cover rounded-md -translate-x-1/2 -translate-y-[115%] shadow-2xl grayscale-[30%]"
-          />
+            initial={{ opacity: 0, scale: 0.6, rotate: -4 }}
+            animate={{ opacity: 1, scale: 1, rotate: 0 }}
+            exit={{ opacity: 0, scale: 0.6, rotate: 4 }}
+            transition={{ duration: 0.45, ease }}
+            className="pointer-events-none fixed left-1/2 top-1/2 z-40 hidden md:block w-[26rem] -ml-[13rem] -mt-[9.75rem] aspect-[4/3] overflow-hidden rounded-md border-[6px] border-black dark:border-white shadow-2xl"
+          >
+            <img src={active.image} alt="" className="w-full h-full object-cover" />
+          </motion.div>
         )}
       </AnimatePresence>
     </div>

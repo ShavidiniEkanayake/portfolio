@@ -1,6 +1,16 @@
 import { useEffect } from 'react';
 
 import { motion } from 'framer-motion';
+
+import {
+  Coverflow,
+  IntroOverlay,
+  MaskText,
+  SpreadTitle,
+  TiltCard,
+  ease,
+  useIntro,
+} from '@/components/motion';
 import { Link } from 'react-router-dom';
 
 import {
@@ -29,8 +39,27 @@ export const SidePage = ({ side }) => {
   const other = side === 'dev' ? sides.creator : sides.dev;
   const isDark = data.theme === 'dark';
 
+  const intro = useIntro(900);
+  const heroDelay = 1.15; // text waits for the photo to settle
+
+  const overview = side === 'dev'
+    ? data.projects.filter(p => p.image)
+    : [
+        ...data.films.map(f => ({ title: f.title, meta: f.meta, image: f.poster, href: f.href })),
+        ...data.flyers.map(f => ({ title: f.title, meta: f.meta, image: f.image })),
+        ...data.projects.filter(p => p.image),
+      ];
+
+  const Photo = (
+    <motion.img
+      layout
+      src={profile.photo}
+      alt={profile.name}
+      className="absolute inset-0 w-full h-full object-cover object-top grayscale transition-[filter,transform] duration-700 ease-out group-hover:grayscale-0 group-hover:scale-[1.03]"
+    />
+  );
+
   useEffect(() => {
-    window.scrollTo(0, 0);
     document.title = `${data.title} — ${profile.name}`;
     document.body.style.backgroundColor = isDark ? '#000' : '#fff';
   }, [data, isDark]);
@@ -51,15 +80,16 @@ export const SidePage = ({ side }) => {
         {/* Hero */}
         <section className="grid grid-cols-1 lg:grid-cols-2 gap-12 px-6 pt-10 md:pt-16">
           <div className="flex flex-col">
-            <BlurText
+            <MaskText
               as="h1"
               text={data.title.toUpperCase()}
+              delay={intro ? heroDelay : 0.2}
               className="text-[3.6rem] sm:text-[5rem] md:text-[6.4rem] leading-none tracking-[-0.02em] font-medium"
             />
-            <Reveal delay={0.3} as="p" className="mt-10 text-lg leading-[1.55] max-w-[30rem]">
+            <Reveal delay={heroDelay + 0.2} as="p" className="mt-10 text-lg leading-[1.55] max-w-[30rem]">
               {data.intro}
             </Reveal>
-            <Reveal delay={0.45} className="mt-12 flex items-center gap-6">
+            <Reveal delay={heroDelay + 0.35} className="mt-12 flex items-center gap-6">
               <PillButton href={`mailto:${profile.email}`}>Say Hello</PillButton>
               <Link
                 to={other.path}
@@ -71,21 +101,22 @@ export const SidePage = ({ side }) => {
             </Reveal>
           </div>
 
-          <motion.div
-            initial={{ clipPath: 'inset(100% 0 0 0)' }}
-            animate={{ clipPath: 'inset(0% 0 0 0)' }}
-            transition={{ duration: 1.2, ease: [0.76, 0, 0.24, 1], delay: 0.2 }}
+          <div
             className={cn(
-              'group relative w-full aspect-[3/4] lg:aspect-auto lg:min-h-[56rem] overflow-hidden',
+              'relative w-full aspect-[3/4] lg:aspect-auto lg:min-h-[48rem]',
               isDark ? 'bg-neutral-900' : 'bg-neutral-100',
             )}
           >
-            <img
-              src={profile.photo}
-              alt={profile.name}
-              className="absolute inset-0 w-full h-full object-cover object-top grayscale transition-[filter,transform] duration-700 ease-out group-hover:grayscale-0 group-hover:scale-[1.03]"
-            />
-          </motion.div>
+            {!intro && (
+              <motion.div
+                layoutId={`hero-photo-${side}`}
+                transition={{ layout: { duration: 1.1, ease } }}
+                className="group absolute inset-0 overflow-hidden"
+              >
+                {Photo}
+              </motion.div>
+            )}
+          </div>
         </section>
 
         <Section id="what" title="What I do">
@@ -93,6 +124,25 @@ export const SidePage = ({ side }) => {
             {data.whatIDo}
           </Reveal>
         </Section>
+
+        {overview.length > 0 && (
+          <section className="px-6 pt-28 md:pt-40 grid grid-cols-1 lg:grid-cols-[1fr_1.6fr] gap-14 items-center">
+            <div>
+              <SectionTitle className="mb-6 md:mb-6">Overview</SectionTitle>
+              <Reveal as="p" className="text-lg leading-[1.55] max-w-[24rem]">
+                {data.overviewText}
+              </Reveal>
+              <Reveal className="mt-8">
+                <PillButton href={side === 'dev' ? '#work' : '#films'}>
+                  {side === 'dev' ? 'All projects' : 'Watch the films'}
+                </PillButton>
+              </Reveal>
+            </div>
+            <Reveal className="pb-8">
+              <Coverflow items={overview} />
+            </Reveal>
+          </section>
+        )}
 
         {data.films?.length > 0 && (
           <Section id="films" title="Drone & travel films">
@@ -142,6 +192,31 @@ export const SidePage = ({ side }) => {
           </Section>
         )}
 
+        {/* Giant spreading title */}
+        <div className="pt-32 md:pt-48">
+          <SpreadTitle words={data.since} />
+        </div>
+
+        {/* Switch side — tilting photo card */}
+        <section className="px-6 pt-24 md:pt-32 flex flex-col items-center text-center">
+          <MaskText
+            as="h2"
+            inView
+            text={`Explore my ${other.key === 'dev' ? 'developer' : 'creative'} side`}
+            className="text-[2.2rem] md:text-[3.85rem] leading-[1.1] tracking-[-0.02em] font-medium"
+          />
+          <Link to={other.path} className="mt-16 md:mt-24 block">
+            <TiltCard image={profile.photo} alt={`${other.title} side`} />
+          </Link>
+          <Link
+            to={other.path}
+            className="group mt-16 inline-flex items-center gap-2 text-lg hover:opacity-60 transition-opacity"
+          >
+            Go to {other.title}
+            <Arrow className="transition-transform duration-500 group-hover:rotate-45" />
+          </Link>
+        </section>
+
         {/* Footer / contact */}
         <footer className="px-6 pt-40">
           <a href={`mailto:${profile.email}`} className="group inline-flex items-center gap-4">
@@ -169,6 +244,10 @@ export const SidePage = ({ side }) => {
 
         <PillNav />
       </main>
+
+      <IntroOverlay show={intro} layoutId={`hero-photo-${side}`}>
+        <div className="group absolute inset-0">{Photo}</div>
+      </IntroOverlay>
     </div>
   );
 };
