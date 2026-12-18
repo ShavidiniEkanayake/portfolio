@@ -118,7 +118,16 @@ export const SidePage = ({ side }) => {
                 {data.overviewText}
               </Reveal>
               <Reveal className="mt-8">
-                <PillButton href={side === 'dev' ? '#work' : '#films'}>
+                <PillButton
+                  href={side === 'dev' ? '#work' : '#films'}
+                  onClick={e => {
+                    e.preventDefault();
+                    const target = side === 'dev' ? '#work' : '#films';
+                    const lenis = window.__lenis;
+                    if (lenis) lenis.scrollTo(target, { offset: -20, duration: 1.4 });
+                    else document.querySelector(target)?.scrollIntoView({ behavior: 'smooth' });
+                  }}
+                >
                   {side === 'dev' ? 'All projects' : 'Watch the films'}
                 </PillButton>
               </Reveal>
