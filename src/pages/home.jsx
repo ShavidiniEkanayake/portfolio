@@ -55,7 +55,7 @@ function Home() {
   const [hovered, setHovered] = useState(null);
 
   useEffect(() => {
-    document.title = `${profile.name} — Developer & Designer`;
+    document.title = `${profile.name} — Developer & Creator`;
     document.body.style.backgroundColor = '#fff';
   }, []);
 
@@ -69,7 +69,7 @@ function Home() {
 
       <div className="flex flex-col md:flex-row min-h-screen">
         <Half side={sides.dev} hovered={hovered} setHovered={setHovered} />
-        <Half side={sides.design} hovered={hovered} setHovered={setHovered} />
+        <Half side={sides.creator} hovered={hovered} setHovered={setHovered} />
       </div>
 
       <PillNav />

@@ -14,7 +14,8 @@ function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/dev" element={<SidePage side="dev" />} />
-        <Route path="/design" element={<SidePage side="design" />} />
+        <Route path="/creator" element={<SidePage side="creator" />} />
+        <Route path="/design" element={<Navigate to="/creator" replace />} />
         <Route path="/projects" element={<Navigate to="/dev" replace />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

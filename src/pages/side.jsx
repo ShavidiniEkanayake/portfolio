@@ -26,7 +26,7 @@ const Section = ({ id, title, children }) => (
 
 export const SidePage = ({ side }) => {
   const data = sides[side];
-  const other = side === 'dev' ? sides.design : sides.dev;
+  const other = side === 'dev' ? sides.creator : sides.dev;
   const isDark = data.theme === 'dark';
 
   useEffect(() => {

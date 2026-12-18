@@ -91,12 +91,12 @@ export const sides = {
     certifications,
   },
 
-  design: {
-    key: 'design',
-    path: '/design',
+  creator: {
+    key: 'creator',
+    path: '/creator',
     index: '02',
-    label: 'Design',
-    title: 'Designer',
+    label: 'Creative',
+    title: 'Creator',
     role: 'Design · Drone · Content',
     theme: 'dark',
     tagline: 'Flyers, drone films and travel stories — design beyond the screen.',

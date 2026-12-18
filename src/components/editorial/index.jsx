@@ -210,7 +210,7 @@ export const ProjectList = ({ items }) => {
 const navItems = [
   { to: '/', label: 'Home' },
   { to: '/dev', label: 'Developer' },
-  { to: '/design', label: 'Designer' },
+  { to: '/creator', label: 'Creator' },
 ];
 
 export const PillNav = () => {
