@@ -169,11 +169,8 @@ export const sides = {
     // Fill handle + href; delete any you don't use.
     socials: [
       { label: 'Instagram', meta: 'Travel & drone reels', handle: '@your.handle', href: '' },
-      { label: 'YouTube', meta: 'Drone films', handle: '@your.channel', href: '' },
       { label: 'TikTok', meta: 'Short travel clips', handle: '@your.handle', href: '' },
       { label: 'Facebook', meta: 'Page', handle: 'Your page', href: '' },
-      { label: 'Behance', meta: 'Flyer & design work', handle: 'your-profile', href: '' },
-      { label: 'Dribbble', meta: 'UI shots', handle: 'your-profile', href: '' },
     ],
 
     // UI / visual design work (shown as "UI design")
