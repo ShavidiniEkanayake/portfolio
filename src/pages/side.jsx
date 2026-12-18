@@ -76,14 +76,14 @@ export const SidePage = ({ side }) => {
             animate={{ clipPath: 'inset(0% 0 0 0)' }}
             transition={{ duration: 1.2, ease: [0.76, 0, 0.24, 1], delay: 0.2 }}
             className={cn(
-              'relative w-full aspect-[4/5] lg:aspect-auto lg:min-h-[44rem] overflow-hidden',
+              'group relative w-full aspect-[4/5] lg:aspect-auto lg:min-h-[44rem] overflow-hidden',
               isDark ? 'bg-neutral-900' : 'bg-neutral-100',
             )}
           >
             <img
               src={profile.photo}
               alt={profile.name}
-              className="absolute inset-0 w-full h-full object-cover object-top grayscale"
+              className="absolute inset-0 w-full h-full object-cover object-top grayscale transition-[filter,transform] duration-700 ease-out group-hover:grayscale-0 group-hover:scale-[1.03]"
             />
           </motion.div>
         </section>

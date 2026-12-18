@@ -108,7 +108,7 @@ export const PillButton = ({ href, children, variant = 'outline', ...rest }) => 
 );
 
 /* A bordered row: title | meta | date/arrow — the backbone of the layout. */
-export const Row = ({ title, meta, date, href, onEnter, onLeave }) => {
+export const Row = ({ title, meta, date, description, href, onEnter, onLeave }) => {
   const Comp = href ? 'a' : 'div';
   return (
     <Comp
@@ -145,6 +145,11 @@ export const Row = ({ title, meta, date, href, onEnter, onLeave }) => {
         <span className="md:hidden col-span-12 order-4 text-sm text-black/40 dark:text-white/40">
           {date}
         </span>
+      )}
+      {description && (
+        <p className="col-span-12 md:col-start-5 md:col-span-7 order-5 md:order-none mt-3 text-sm md:text-base leading-[1.6] text-black/70 dark:text-white/70 max-w-[42rem]">
+          {description}
+        </p>
       )}
     </Comp>
   );

@@ -94,26 +94,36 @@ export const sides = {
         title: 'qlub',
         meta: 'Software Engineer',
         date: 'Nov 2024 — Present',
+        description:
+          'Leading the architecture and build of the Loyalty module in React and Next.js, and developing the company websites with a focus on performance and responsiveness. On the backend I implement APIs, business logic and system integrations in Go, and use AI tools like Claude, Cursor and Copilot to speed up delivery.',
       },
       {
         title: 'Kayble Zone (Pvt) Ltd',
         meta: 'Associate Software Engineer',
         date: 'Aug 2024 — Nov 2024',
+        description:
+          'Built Ceylon Experience, an admin portal for tourism agents to manage their services and operations — developed on the MERN stack with Redux for state management.',
       },
       {
         title: 'Kayble Zone (Pvt) Ltd',
         meta: 'Associate Software Developer',
         date: 'Mar 2024 — Aug 2024',
+        description:
+          'Developed front-end and back-end features for client web applications, working across React, Node.js and MongoDB in a hybrid team.',
       },
       {
         title: 'iTelaSoft',
         meta: 'Intern UI/UX Engineer',
         date: 'Aug 2023 — Apr 2024',
+        description:
+          'Designed intuitive web and mobile interfaces, including Path Migration — an Australia-based platform that guides people through applying for migration step by step.',
       },
       {
         title: 'Stephen Innovations',
         meta: 'Full Stack Developer — Intern',
         date: 'Feb 2023 — Aug 2023',
+        description:
+          'Built and maintained front-end and back-end components of an event planning platform on the MERN stack, helping users plan, organise and manage events.',
       },
     ],
     education,
@@ -209,6 +219,8 @@ export const sides = {
         title: 'iTelaSoft',
         meta: 'Intern UI/UX Engineer',
         date: 'Aug 2023 — Apr 2024',
+        description:
+          'Designed intuitive web and mobile interfaces, including Path Migration — an Australia-based platform that guides people through applying for migration step by step.',
       },
     ],
     // Design & community roles (LinkedIn → Volunteering)
