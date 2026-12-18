@@ -105,7 +105,7 @@ export const SidePage = ({ side }) => {
         </section>
 
         <Section id="what" title="What I do">
-          <Reveal as="p" className="text-[1.6rem] md:text-[2.1rem] leading-[1.35] tracking-[-0.01em] max-w-[56rem]">
+          <Reveal as="p" className="text-[1.3rem] md:text-[1.65rem] leading-[1.45] tracking-[-0.01em] max-w-[56rem]">
             {data.whatIDo}
           </Reveal>
         </Section>
