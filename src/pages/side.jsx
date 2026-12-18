@@ -76,7 +76,7 @@ export const SidePage = ({ side }) => {
             animate={{ clipPath: 'inset(0% 0 0 0)' }}
             transition={{ duration: 1.2, ease: [0.76, 0, 0.24, 1], delay: 0.2 }}
             className={cn(
-              'group relative w-full aspect-[4/5] lg:aspect-auto lg:min-h-[44rem] overflow-hidden',
+              'group relative w-full aspect-[3/4] lg:aspect-auto lg:min-h-[56rem] overflow-hidden',
               isDark ? 'bg-neutral-900' : 'bg-neutral-100',
             )}
           >
