@@ -20,7 +20,7 @@ export const profile = {
 const education = [
   {
     title: 'Sri Lanka Institute of Information Technology',
-    meta: 'BSc (Hons) in IT - Software Engineering',
+    meta: 'BSc (Hons) in Information Technology, specialising in Software Engineering',
     date: '2020 - 2024',
   },
   {
@@ -86,7 +86,7 @@ export const sides = {
     tagline:
       'Building products from the interface to the code that powers them.',
     intro:
-      "I'm a creative software engineer at qlub with a BSc in IT (Software Engineering) from SLIIT. I lead the architecture of our Loyalty module in React and Next.js, build the company websites, and work on the Go backend behind them - taking products all the way from concept to deployment.",
+      "I'm a creative software engineer at qlub with a BSc in Information Technology, specialising in Software Engineering, from SLIIT. I lead the architecture of our Loyalty module in React and Next.js, build the company websites, and work on the Go backend behind them - taking products all the way from concept to deployment.",
     whatIDo:
       'I build web products end to end. On the front end I architect React and Next.js apps with a focus on performance, responsiveness and delightful UX. On the back end I implement APIs and business logic in Go and Node.js, integrate systems, and work with MongoDB and MySQL. I use AI tools like Claude, Cursor and GitHub Copilot to ship faster and cleaner.',
     projects: [
