@@ -141,9 +141,9 @@ export const SidePage = ({ side }) => {
         )}
 
         {data.flyers?.length > 0 && (
-          <Section id="flyers" title="Flyer designs">
-            <FlyerGallery items={data.flyers} />
-          </Section>
+          <section id="flyers" className="px-6 pt-16 md:pt-24">
+            <FlyerGallery title="Flyer designs" items={data.flyers} />
+          </section>
         )}
 
         {data.socials?.length > 0 && (

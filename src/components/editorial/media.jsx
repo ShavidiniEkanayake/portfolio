@@ -1,9 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 
 import { cn } from '@/utils/cn';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import {
+  AnimatePresence,
+  motion,
+  useMotionValueEvent,
+  useScroll,
+} from 'framer-motion';
 
-import { Arrow, Reveal } from './index';
+import { Arrow, Reveal, SectionTitle } from './index';
 
 const ease = [0.22, 1, 0.36, 1];
 
@@ -13,11 +18,11 @@ const Lightbox = ({ item, onClose, children }) => {
     if (!item) return;
     const onKey = e => e.key === 'Escape' && onClose();
     window.addEventListener('keydown', onKey);
-    document.body.style.overflow = 'hidden';
+    document.documentElement.style.overflow = 'hidden';
     window.__lenis?.stop();
     return () => {
       window.removeEventListener('keydown', onKey);
-      document.body.style.overflow = '';
+      document.documentElement.style.overflow = '';
       window.__lenis?.start();
     };
   }, [item, onClose]);
@@ -187,23 +192,29 @@ export const FilmGrid = ({ items }) => {
 
 /* Flyers fanned out like a hand of cards. Drag, swipe, use the arrows or click
    a side card to bring it forward; click the front card to open it. */
-export const FlyerGallery = ({ items, interval = 4000 }) => {
+export const FlyerGallery = ({ items, title }) => {
   const [open, setOpen] = useState(null);
   const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
   const dragged = useRef(false);
-  const reduceMotion = useReducedMotion();
+  const track = useRef(null);
   const n = items.length;
   const active = items[index];
   const coverOf = flyer => flyer.cover || flyer.image;
 
-  const step = d => setIndex(i => (i + d + n) % n);
+  // The section is taller than the screen and its content sticks, so scrolling
+  // through it turns the fan. Arrows, drags and clicks just move the scroll.
+  const { scrollYProgress } = useScroll({ target: track, offset: ['start start', 'end end'] });
+  useMotionValueEvent(scrollYProgress, 'change', v => setIndex(Math.round(v * (n - 1))));
 
-  useEffect(() => {
-    if (paused || open || reduceMotion || n < 2) return;
-    const t = setTimeout(() => setIndex(i => (i + 1) % n), interval);
-    return () => clearTimeout(t);
-  }, [index, paused, open, reduceMotion, n, interval]);
+  const goTo = i => {
+    const el = track.current;
+    const target = Math.min(n - 1, Math.max(0, i));
+    const top = el.getBoundingClientRect().top + window.scrollY;
+    const y = top + (target / Math.max(n - 1, 1)) * (el.offsetHeight - window.innerHeight);
+    if (window.__lenis) window.__lenis.scrollTo(y, { duration: 0.9 });
+    else window.scrollTo({ top: y });
+  };
+  const step = d => goTo(index + d);
 
   const offsetOf = i => {
     let o = i - index;
@@ -213,18 +224,13 @@ export const FlyerGallery = ({ items, interval = 4000 }) => {
   };
 
   const arrowButton =
-    'flex shrink-0 items-center justify-center w-11 h-11 transition-opacity duration-300 hover:opacity-50';
+    'flex shrink-0 items-center justify-center w-11 h-11 transition-opacity duration-300 hover:opacity-50 disabled:opacity-20';
 
   return (
     <>
-      <Reveal className="-mx-6">
-        <div
-          className="relative overflow-x-clip select-none"
-          onMouseEnter={() => setPaused(true)}
-          onMouseLeave={() => setPaused(false)}
-          onFocus={e => e.target.matches(':focus-visible') && setPaused(true)}
-          onBlur={() => setPaused(false)}
-        >
+      <div ref={track} className="-mx-6" style={{ height: `${100 + (n - 1) * 60}svh` }}>
+        <div className="sticky top-0 h-svh pt-12 md:pt-14 overflow-x-clip select-none">
+          <SectionTitle className="relative z-10 px-6 mb-[10svh] md:mb-4">{title}</SectionTitle>
           {/* glow picked up from the front flyer */}
           <AnimatePresence>
             {coverOf(active) && (
@@ -243,7 +249,7 @@ export const FlyerGallery = ({ items, interval = 4000 }) => {
           </AnimatePresence>
 
           <motion.div
-            className="relative h-[calc(min(24rem,58vw)*1.32)] cursor-grab active:cursor-grabbing"
+            className="relative h-[calc(min(24rem,58vw,42svh)*1.32)] cursor-grab active:cursor-grabbing"
             drag="x"
             dragConstraints={{ left: 0, right: 0 }}
             dragElastic={0.2}
@@ -271,10 +277,10 @@ export const FlyerGallery = ({ items, interval = 4000 }) => {
                   tabIndex={o === 0 ? 0 : -1}
                   onClick={() => {
                     if (dragged.current) return;
-                    if (o !== 0) setIndex(i);
+                    if (o !== 0) goTo(i);
                     else if (flyer.image) setOpen(flyer);
                   }}
-                  className="absolute left-1/2 top-[5%] w-[min(24rem,58vw)] -ml-[min(12rem,29vw)] aspect-[1856/2000] overflow-hidden rounded-lg bg-neutral-900 shadow-2xl"
+                  className="absolute left-1/2 top-[5%] w-[min(24rem,58vw,42svh)] -ml-[min(12rem,29vw,21svh)] aspect-[1856/2000] overflow-hidden rounded-lg bg-neutral-900 shadow-2xl"
                   style={{ transformOrigin: '50% 300%' }}
                   initial={false}
                   animate={{
@@ -308,6 +314,7 @@ export const FlyerGallery = ({ items, interval = 4000 }) => {
             <button
               aria-label="Previous flyer"
               onClick={() => step(-1)}
+              disabled={index === 0}
               className={arrowButton}
             >
               <svg viewBox="0 0 24 24" aria-hidden="true" className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
@@ -335,6 +342,7 @@ export const FlyerGallery = ({ items, interval = 4000 }) => {
             <button
               aria-label="Next flyer"
               onClick={() => step(1)}
+              disabled={index === n - 1}
               className={arrowButton}
             >
               <svg viewBox="0 0 24 24" aria-hidden="true" className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
@@ -343,7 +351,7 @@ export const FlyerGallery = ({ items, interval = 4000 }) => {
             </button>
           </div>
         </div>
-      </Reveal>
+      </div>
       <Lightbox item={open} onClose={() => setOpen(null)}>
         {open && (
           <div className="flex flex-col items-center gap-4">
