@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 
-import { Arrow, BlurText, PillNav } from '@/components/editorial';
+import { Arrow, BlurText } from '@/components/editorial';
 import { profile, sides } from '@/data/content';
 import { cn } from '@/utils/cn';
 
@@ -26,7 +26,7 @@ const Half = ({ side, hovered, setHovered }) => {
     >
       <Link
         to={side.path}
-        className="group relative flex flex-col justify-between w-full min-h-[50vh] md:min-h-screen px-6 pt-20 pb-28 md:pb-32 bg-white text-black dark:bg-black dark:text-white overflow-hidden"
+        className="group relative flex flex-col justify-between w-full min-h-[50vh] md:min-h-screen px-6 pt-20 pb-12 md:pb-16 bg-white text-black dark:bg-black dark:text-white overflow-hidden"
       >
         <div className="relative flex justify-between text-sm md:text-base text-black/50 dark:text-white/50">
           <span>
@@ -75,8 +75,6 @@ function Home() {
         <Half side={sides.dev} hovered={hovered} setHovered={setHovered} />
         <Half side={sides.creator} hovered={hovered} setHovered={setHovered} />
       </div>
-
-      <PillNav />
     </main>
   );
 }
