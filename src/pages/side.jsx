@@ -1,9 +1,8 @@
 import { useEffect } from 'react';
 
 import {
-  Collage,
-  Coverflow,
   MaskText,
+  ScrollShowcase,
   SpreadTitle,
   TiltCard,
 } from '@/components/motion';
@@ -108,13 +107,9 @@ export const SidePage = ({ side }) => {
         </Section>
 
         {overview.length > 0 && (
-          <section className="px-6 pt-28 md:pt-40 grid grid-cols-1 lg:grid-cols-[1fr_1.6fr] gap-14 items-center">
-            <div>
-              <SectionTitle className="mb-6 md:mb-6">Overview</SectionTitle>
-              <Reveal as="p" className="text-lg leading-[1.55] max-w-[24rem]">
-                {data.overviewText}
-              </Reveal>
-              <Reveal className="mt-8">
+          <ScrollShowcase
+            items={overview}
+            action={
                 <PillButton
                   href="#work"
                   onClick={e => {
@@ -126,12 +121,13 @@ export const SidePage = ({ side }) => {
                 >
                   {overviewLabel}
                 </PillButton>
-              </Reveal>
-            </div>
-            <Reveal className="pb-8">
-              {side === 'dev' ? <Coverflow items={overview} /> : <Collage items={overview} />}
+            }
+          >
+            <SectionTitle className="mb-6 md:mb-6">Overview</SectionTitle>
+            <Reveal as="p" className="text-lg leading-[1.55] max-w-[24rem]">
+              {data.overviewText}
             </Reveal>
-          </section>
+          </ScrollShowcase>
         )}
 
         {data.films?.length > 0 && (

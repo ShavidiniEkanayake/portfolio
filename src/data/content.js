@@ -81,7 +81,7 @@ export const sides = {
     educationPhoto: './images/graduation-cutout.webp',
     since: ['Coding', 'since', '2020'],
     overviewText:
-      'Short on time? Swipe through a few highlights - drag, click or just watch.',
+      'Short on time? Scroll through a few highlights.',
     theme: 'light',
     tagline:
       'Building products from the interface to the code that powers them.',
@@ -205,7 +205,7 @@ export const sides = {
     role: 'Design · Flyers · Content',
     since: ['Creating', 'since', '2021'],
     overviewText:
-      'A quick look at the apps and websites I design - tap a screen to open the project.',
+      'A quick look at the apps and websites I design - click one to open the project.',
     theme: 'dark',
     tagline: 'Flyers, social media and UI - design beyond the screen.',
     intro:

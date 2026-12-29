@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 
 import {
   motion,
+  useMotionValueEvent,
   useReducedMotion,
   useScroll,
   useSpring,
@@ -90,114 +91,6 @@ export const MaskText = ({
   );
 };
 
-/* ---------- 3D coverflow carousel (auto-plays, drag or click to move) ---------- */
-
-export const Coverflow = ({ items, interval = 3200 }) => {
-  const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const n = items.length;
-
-  useEffect(() => {
-    if (paused || n < 2) return;
-    const t = setInterval(() => setIndex(i => (i + 1) % n), interval);
-    return () => clearInterval(t);
-  }, [paused, n, interval]);
-
-  if (!n) return null;
-
-  const offsetOf = i => {
-    let o = i - index;
-    if (o > n / 2) o -= n;
-    if (o < -n / 2) o += n;
-    return o;
-  };
-
-  return (
-    <div
-      className="relative h-[20rem] md:h-[26rem] [perspective:1400px] select-none overflow-x-clip"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-    >
-      <motion.div
-        className="absolute inset-0 cursor-grab active:cursor-grabbing [transform-style:preserve-3d]"
-        drag="x"
-        dragConstraints={{ left: 0, right: 0 }}
-        dragElastic={0.15}
-        onDragEnd={(_, info) => {
-          if (info.offset.x < -40) setIndex(i => (i + 1) % n);
-          else if (info.offset.x > 40) setIndex(i => (i - 1 + n) % n);
-        }}
-      >
-        {items.map((item, i) => {
-          const o = offsetOf(i);
-          const abs = Math.abs(o);
-          const isCenter = o === 0;
-          return (
-            <motion.a
-              key={item.title + i}
-              href={isCenter ? item.href : undefined}
-              target="_blank"
-              rel="noopener noreferrer"
-              draggable={false}
-              onClick={e => {
-                if (!isCenter) {
-                  e.preventDefault();
-                  setIndex(i);
-                } else if (!item.href) e.preventDefault();
-              }}
-              className="absolute left-1/2 top-1/2 w-[min(26rem,68vw)] aspect-[4/3] -ml-[min(13rem,34vw)] -mt-[min(9.75rem,25.5vw)] overflow-hidden rounded-md bg-neutral-900 shadow-2xl"
-              animate={{
-                x: `${o * 62}%`,
-                rotateY: o === 0 ? 0 : o < 0 ? 48 : -48,
-                scale: 1 - Math.min(abs, 2) * 0.12,
-                opacity: abs > 2 ? 0 : 1,
-                zIndex: 10 - abs,
-              }}
-              transition={{ duration: 0.9, ease }}
-            >
-              {item.image ? (
-                <img
-                  src={item.image}
-                  alt={item.title}
-                  draggable={false}
-                  className="absolute inset-0 w-full h-full object-cover pointer-events-none"
-                />
-              ) : (
-                <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-neutral-700 via-neutral-900 to-black">
-                  <span className="text-white/50 text-xl font-Satoshi font-medium">
-                    {item.title}
-                  </span>
-                </div>
-              )}
-              <motion.div
-                animate={{ opacity: isCenter ? 1 : 0 }}
-                className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/70 to-transparent text-white text-sm font-Satoshi flex justify-between"
-              >
-                <span className="font-medium">{item.title}</span>
-                <span className="opacity-70">{item.meta}</span>
-              </motion.div>
-            </motion.a>
-          );
-        })}
-      </motion.div>
-      {/* dots */}
-      <div className="absolute -bottom-6 left-1/2 -translate-x-1/2 flex gap-2">
-        {items.map((_, i) => (
-          <button
-            key={i}
-            aria-label={`Show item ${i + 1}`}
-            onClick={() => setIndex(i)}
-            className={cn(
-              'h-1.5 rounded-full transition-all duration-500 bg-current',
-              i === index ? 'w-6 opacity-100' : 'w-1.5 opacity-30',
-            )}
-          />
-        ))}
-      </div>
-    </div>
-  );
-};
-
 /* ---------- Giant words that spread across the width as you scroll ---------- */
 
 export const SpreadTitle = ({ words }) => {
@@ -263,61 +156,155 @@ export const TiltCard = ({ image, alt, className }) => {
   );
 };
 
-/* ---------- Overlapping project shots that drift at different speeds ---------- */
+/* ---------- Showcase: images scroll past beside text that stays in place ---------- */
 
-const COLLAGE_SPOTS = [
-  { className: 'left-[30%] top-0 w-[70%] z-10', drift: 30 },
-  { className: 'left-0 top-[35%] w-[56%] z-20', drift: 80 },
-  { className: 'left-[42%] top-[62%] w-[52%] z-30', drift: 140 },
-];
+const linkProps = item =>
+  item.href ? { href: item.href, target: '_blank', rel: 'noopener noreferrer' } : {};
 
-const CollageCard = ({ item, spot, progress }) => {
-  const reduceMotion = useReducedMotion();
-  const y = useTransform(progress, [0, 1], reduceMotion ? [0, 0] : [spot.drift, -spot.drift]);
-
+const ShowcaseTitle = ({ item, className }) => {
+  const Comp = item.href ? 'a' : 'div';
+  const words = item.title.split(' ');
+  const lastWord = words.pop();
   return (
-    <motion.a
-      href={item.href}
-      target="_blank"
-      rel="noopener noreferrer"
-      style={{ y }}
-      className={cn('group absolute block hover:z-40 focus-visible:z-40', spot.className)}
-    >
-      <div className="relative aspect-video overflow-hidden rounded-md shadow-2xl ring-1 ring-black/10 dark:ring-white/15">
-        <img
-          src={item.image}
-          alt={item.title}
-          loading="lazy"
-          className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-        />
-        <span className="absolute left-3 bottom-3 rounded-full bg-black/70 px-3 py-1 text-xs md:text-sm text-white opacity-0 translate-y-2 transition duration-300 group-hover:opacity-100 group-hover:translate-y-0 group-focus-visible:opacity-100 group-focus-visible:translate-y-0">
-          {item.title}
+    <Comp {...linkProps(item)} className={cn('group block', className)}>
+      <span className="block text-[1.4rem] md:text-[1.9rem] leading-[1.15] tracking-[-0.02em] font-medium">
+        {words.join(' ')}{' '}
+        {/* keeps the arrow on the same line as the last word */}
+        <span className="whitespace-nowrap">
+          {lastWord}
+          {item.href && (
+            <span className="inline-block ml-2 transition-transform duration-500 group-hover:rotate-45">
+              ↗
+            </span>
+          )}
         </span>
-      </div>
-    </motion.a>
+      </span>
+      <span className="block mt-2 text-sm md:text-base text-black/55 dark:text-white/55">
+        {item.meta}
+      </span>
+    </Comp>
   );
 };
 
-/* Shows the first three items; needs items with an image. */
-export const Collage = ({ items }) => {
+const ShowcaseImage = ({ item, onActive }) => {
   const ref = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ['start end', 'end start'],
-  });
-  const progress = useSpring(scrollYProgress, { stiffness: 100, damping: 25 });
+  const reduceMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'center center'] });
+  const scale = useTransform(scrollYProgress, [0, 1], reduceMotion ? [1, 1] : [0.88, 1]);
+  const Comp = item.href ? motion.a : motion.div;
 
   return (
-    <div ref={ref} className="relative aspect-[5/4]">
-      {items.slice(0, COLLAGE_SPOTS.length).map((item, i) => (
-        <CollageCard
-          key={item.title}
-          item={item}
-          spot={COLLAGE_SPOTS[i]}
-          progress={progress}
-        />
-      ))}
-    </div>
+    // Becomes the active project while it crosses the middle of the screen
+    <motion.div ref={ref} onViewportEnter={onActive} viewport={{ margin: '-49% 0px -49% 0px' }}>
+      <Comp
+        {...linkProps(item)}
+        style={{ scale }}
+        className="block overflow-hidden rounded-xl ring-1 ring-black/10 dark:ring-white/15"
+      >
+        <img src={item.image} alt={item.title} className="block w-full h-auto" />
+      </Comp>
+      <ShowcaseTitle item={item} className="lg:hidden mt-4" />
+    </motion.div>
+  );
+};
+
+/* Phones and tablets: the section holds still and scrolling swaps the projects
+   one at a time. Screens too short to fit it (a phone on its side) get the list. */
+const PinnedShowcase = ({ items, children, action }) => {
+  const ref = useRef(null);
+  const [active, setActive] = useState(0);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] });
+  useMotionValueEvent(scrollYProgress, 'change', v =>
+    setActive(Math.min(items.length - 1, Math.max(0, Math.floor(v * items.length)))),
+  );
+
+  return (
+    <section
+      ref={ref}
+      className="hidden [@media(max-width:1023px)_and_(min-height:600px)]:block mt-12"
+      style={{ height: `${100 + items.length * 60}svh` }}
+    >
+      <div className="sticky top-0 h-svh overflow-hidden px-6 pt-8 pb-28 flex flex-col justify-center">
+        {children}
+        <div className="relative mt-8 h-[min(60vw,42svh)]">
+          {items.map((item, i) => {
+            const Comp = item.href ? motion.a : motion.div;
+            const shown = i === active;
+            return (
+              <Comp
+                key={item.title}
+                {...linkProps(item)}
+                aria-hidden={!shown}
+                tabIndex={shown ? undefined : -1}
+                className={cn(
+                  'absolute inset-0 flex items-end',
+                  !shown && 'pointer-events-none',
+                )}
+                initial={false}
+                animate={{
+                  opacity: shown ? 1 : 0,
+                  y: shown ? '0%' : i < active ? '-35%' : '35%',
+                  scale: shown ? 1 : 0.92,
+                }}
+                transition={{ duration: 0.6, ease: easeOut }}
+              >
+                <img
+                  src={item.image}
+                  alt={item.title}
+                  className="block max-w-full max-h-full rounded-xl ring-1 ring-black/10 dark:ring-white/15"
+                />
+              </Comp>
+            );
+          })}
+        </div>
+        <motion.div
+          key={active}
+          className="mt-5 min-h-[5.5rem]"
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, ease: easeOut }}
+        >
+          <ShowcaseTitle item={items[active]} />
+        </motion.div>
+        <div className="mt-3">{action}</div>
+      </div>
+    </section>
+  );
+};
+
+export const ScrollShowcase = props => (
+  <>
+    <PinnedShowcase {...props} />
+    <SideBySideShowcase {...props} />
+  </>
+);
+
+const SideBySideShowcase = ({ items, children, action }) => {
+  const [active, setActive] = useState(0);
+
+  return (
+    <section className="[@media(max-width:1023px)_and_(min-height:600px)]:hidden px-6 pt-28 md:pt-40 lg:pt-16 lg:grid lg:grid-cols-[1fr_1.7fr] lg:gap-16">
+      <div className="lg:sticky lg:top-0 lg:h-svh flex flex-col justify-center">
+        {children}
+        <div className="hidden lg:block mt-12 min-h-[7.5rem]">
+          <motion.div
+            key={active}
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, ease: easeOut }}
+          >
+            <ShowcaseTitle item={items[active]} />
+          </motion.div>
+        </div>
+        <div className="mt-8">{action}</div>
+      </div>
+
+      <div className="mt-14 lg:mt-0 lg:py-[20svh] flex flex-col gap-14 lg:gap-[14svh]">
+        {items.map((item, i) => (
+          <ShowcaseImage key={item.title} item={item} onActive={() => setActive(i)} />
+        ))}
+      </div>
+    </section>
   );
 };
 
